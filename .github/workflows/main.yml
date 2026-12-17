@@ -1,23 +1,69 @@
 name: Newman API Test
+
 on:
   push:
-    branches: [ main ]
+    branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
-  
+
 jobs:
   test:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-        
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
 
-      - name: Install newman
-        run: npm install -g newman
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build application
+        run: npm run build
+
+      - name: Start grade API
+        run: npm start &
+        env:
+          PORT: 3000
+
+      - name: Wait for API
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3000/health > /dev/null; then
+              echo "API is ready"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "API did not start in time"
+          exit 1
 
       - name: Run Postman collection test
-        run: newman run postman/grade.json -e postman/local.json
+        run: npm test
+
+      - name: Save Newman report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-report
+          path: reports/newman.xml
+          if-no-files-found: warn
+
+      - name: Create application artifact
+        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p grade-api-${GITHUB_SHA}
+          cp src/grade.cjs grade-api-${GITHUB_SHA}/grade.cjs
+          echo "${GITHUB_SHA}" > grade-api-${GITHUB_SHA}/revision.txt
+
+      - name: Upload tested application
+        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade-api-${{ github.sha }}
+          path: grade-api-${{ github.sha }}
