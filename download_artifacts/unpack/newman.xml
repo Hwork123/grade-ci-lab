@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Grade API" tests="5" time="0.029">
+  <testsuite name="01 Health" id="bff9c585-be7b-414e-a3ad-7ec92df904b5" timestamp="2026-12-17T14:31:32.715Z" tests="2" failures="0" errors="0" time="0.019">
+    <testcase name="HTTP 200" time="0.019" classname="01Health"/>
+    <testcase name="Service is ready" time="0.019" classname="01Health"/>
+  </testsuite>
+  <testsuite name="02 Score 59" id="c68d6d90-d191-4f9a-bc46-406c24db8214" timestamp="2026-12-17T14:31:32.715Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="HTTP 200" time="0.004" classname="02Score59"/>
+    <testcase name="59 is failing" time="0.004" classname="02Score59"/>
+  </testsuite>
+  <testsuite name="03 Score 60" id="463033b7-53f4-478d-a99d-de5c175ae761" timestamp="2026-12-17T14:31:32.715Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="HTTP 200" time="0.002" classname="03Score60"/>
+    <testcase name="60 is passing" time="0.002" classname="03Score60"/>
+  </testsuite>
+  <testsuite name="05 Score 100" id="e5973960-7a24-43f2-9140-4c01c47e1670" timestamp="2026-12-17T14:31:32.715Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="HTTP 200" time="0.002" classname="05Score100"/>
+    <testcase name="100 is passing" time="0.002" classname="05Score100"/>
+  </testsuite>
+  <testsuite name="04 Score 101" id="ce654245-02dc-4927-90a5-4b81473f50a5" timestamp="2026-12-17T14:31:32.715Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="HTTP 400" time="0.002" classname="04Score101"/>
+    <testcase name="101 is rejected" time="0.002" classname="04Score101"/>
+  </testsuite>
+</testsuites>
