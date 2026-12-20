@@ -24,6 +24,14 @@ pipeline {
         stage('Archive') {
             steps { archiveArtifacts artifacts: 'dist/**', fingerprint: true }
         }
+        stage('对比SHA') {
+            steps {
+                bat '''
+git rev-parse HEAD
+if exist revision.txt (type revision.txt) else (echo revision.txt 尚未生成)
+                '''
+            }
+        }
         stage('Deploy to staging') {
             steps { bat 'npm.cmd run deploy' }
         }
