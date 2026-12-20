@@ -9,6 +9,11 @@ pipeline {
         pollSCM('H/2 * * * *')
     }
     stages {
+        stage('Checkout 拉取代码') {
+            steps { 
+                checkout scm
+            }
+        }
         stage('Install') {
             steps { bat 'npm.cmd ci' }
         }
@@ -16,24 +21,27 @@ pipeline {
             steps { bat 'npm.cmd run build' }
         }
         stage('API tests') {
-            steps { bat 'npm.cmd test' }
-            post {
-                always { junit 'reports/newman.xml' }
+            steps { 
+                bat 'npm.cmd test' 
+            }
+        }
+        stage('记录SHA') {
+            steps {
+                bat 'git rev-parse HEAD > revision.txt'
             }
         }
         stage('Archive') {
-            steps { archiveArtifacts artifacts: 'dist/**', fingerprint: true }
-        }
-        stage('对比SHA') {
-            steps {
-                bat '''
-git rev-parse HEAD
-if exist revision.txt (type revision.txt) else (echo revision.txt 尚未生成)
-                '''
+            steps { 
+                archiveArtifacts artifacts: 'dist/**, revision.txt', fingerprint: true 
             }
         }
         stage('Deploy to staging') {
             steps { bat 'npm.cmd run deploy' }
+        }
+    }
+    post {
+        always {
+            junit 'reports/newman.xml'
         }
     }
 }
