@@ -33,6 +33,9 @@ if exist revision.txt (type revision.txt) else (echo revision.txt 尚未生成)
             }
         }
         stage('Deploy to staging') {
+            when {
+                success()
+            }
             steps { bat 'npm.cmd run deploy' }
         }
     }
